@@ -1,0 +1,78 @@
+.introduccion{
+    max-width:1000px;
+    margin:40px auto;
+    text-align:center;
+    padding:0 20px;
+}
+
+.introduccion h2{
+    color:#e50914;
+    margin-bottom:20px;
+}
+
+.introduccion p{
+    line-height:1.7;
+}
+
+.imagen-eventos{
+    text-align:center;
+    margin:30px auto;
+}
+
+.imagen-eventos img{
+    width:100%;
+    max-width:700px;
+    height:auto;
+    border-radius:10px;
+    transition:transform 0.3s ease;
+}
+
+.imagen-eventos img:hover{
+    transform:scale(1.03);
+}
+
+.imagen-eventos figcaption{
+    margin-top:10px;
+    font-style:italic;
+}
+
+.eventos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding:25px;
+}
+
+.evento{
+    background-color:#1b1b1b;
+    padding:20px;
+    border-radius:10px;
+    border-left:4px solid #e50914;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.evento:hover{
+    transform:translateY(-5px);
+}
+
+.evento h3{
+    color:#e50914;
+    margin-bottom:15px;
+}
+
+.evento p{
+    line-height:1.6;
+}
+
+@media (max-width:768px){
+
+.introduccion{
+    padding:0 15px;
+}
+
+.eventos-grid{
+    padding:15px;
+}
+
+}

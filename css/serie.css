@@ -1,0 +1,88 @@
+.introduccion{
+    max-width:1000px;
+    margin:40px auto;
+    text-align:center;
+    padding:0 20px;
+}
+
+.introduccion h2{
+    color:#e50914;
+    margin-bottom:20px;
+}
+
+.introduccion p{
+    line-height:1.7;
+}
+
+.poster{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.poster img{
+    width:100%;
+    max-width:450px;
+    height:auto;
+    border-radius:10px;
+    transition:transform 0.3s ease;
+}
+
+.poster img:hover{
+    transform:scale(1.03);
+}
+
+.poster figcaption{
+    margin-top:10px;
+    font-style:italic;
+}
+
+section{
+    max-width:1000px;
+    margin:0 auto 40px auto;
+    padding:0 20px;
+}
+
+section h2{
+    color:#e50914;
+    margin-bottom:15px;
+}
+
+section p,
+section li{
+    line-height:1.7;
+}
+
+.informacion-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:25px;
+}
+
+.info-card{
+    background-color:#1b1b1b;
+    padding:20px;
+    border-radius:10px;
+    border-left:4px solid #e50914;
+}
+
+.info-card ul{
+    margin-left:20px;
+}
+
+audio{
+    width:100%;
+    max-width:500px;
+    margin-top:15px;
+}
+
+@media (max-width:768px){
+
+.informacion-grid{
+    grid-template-columns:1fr;
+}
+
+section{
+    padding:0 15px;
+}
+
+}

@@ -1,0 +1,110 @@
+.confirmacion{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.confirmacion h2{
+    color:#e50914;
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+.confirmacion p{
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.confirmacion figure{
+    margin:30px auto;
+}
+
+.confirmacion img{
+    width:100%;
+    max-width:600px;
+    height:auto;
+    border-radius:10px;
+    transition:transform 0.3s ease;
+}
+
+.confirmacion img:hover{
+    transform:scale(1.03);
+}
+
+.confirmacion figcaption{
+    margin-top:10px;
+    font-style:italic;
+}
+
+.boton{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background-color:#e50914;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.boton:hover{
+    transform:scale(1.05);
+}
+
+.resumen{
+    max-width:700px;
+    margin:30px auto;
+    padding:20px 25px;
+    background-color:#1b1b1b;
+    border-left:4px solid #e50914;
+    border-radius:10px;
+    text-align:left;
+}
+
+.resumen h3{
+    color:#e50914;
+    margin-bottom:15px;
+}
+
+.resumen dt{
+    font-weight:bold;
+    margin-top:12px;
+}
+
+.resumen dd{
+    margin-left:0;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+
+.respuesta-motivo{
+    font-style:italic;
+}
+
+.lista-errores{
+    max-width:600px;
+    margin:0 auto 20px auto;
+    padding:15px 20px 15px 40px;
+    background-color:#1b1b1b;
+    border-left:4px solid #e50914;
+    border-radius:10px;
+    text-align:left;
+    line-height:1.7;
+}
+
+@media (max-width:768px){
+
+.confirmacion{
+    padding:25px 15px;
+}
+
+.confirmacion h2{
+    font-size:1.6rem;
+}
+
+.confirmacion img{
+    max-width:100%;
+}
+
+}

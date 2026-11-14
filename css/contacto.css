@@ -1,0 +1,84 @@
+.contacto-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 20px;
+}
+
+.redes,
+.formulario{
+    padding:20px;
+}
+
+.redes h2,
+.formulario h2{
+    color:#e50914;
+    margin-bottom:20px;
+}
+
+.redes p{
+    margin-bottom:20px;
+    line-height:1.7;
+}
+
+.redes ul{
+    list-style:none;
+    padding:0;
+}
+
+.redes li{
+    margin-bottom:20px;
+}
+
+.redes a{
+    color:white;
+    transition:0.3s;
+}
+
+.redes a:hover{
+    color:#e50914;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+input,
+select,
+textarea{
+    padding:12px;
+    border:none;
+    border-radius:5px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+button{
+    padding:12px;
+    background-color:#e50914;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+@media (max-width:768px){
+
+.contacto-container{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:20px 15px;
+}
+
+}
