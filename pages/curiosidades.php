@@ -1,9 +1,9 @@
 <?php
-$rutaBase     = '../';
-$tituloPagina = 'Curiosidades';
-$cssPagina    = 'curiosidades';
+$basePath  = '../';
+$pageTitle = 'Curiosidades';
+$pageCss   = 'curiosidades';
 
-$curiosidades = require __DIR__ . '/../data/curiosidades.php';
+$trivia = require __DIR__ . '/../data/trivia.php';
 
 require_once __DIR__ . '/../components/head.php';
 require_once __DIR__ . '/../components/header.php';
@@ -35,11 +35,11 @@ require_once __DIR__ . '/../components/header.php';
 
             <section class="curiosidades-grid">
 
-                <?php foreach ($curiosidades as $curiosidad): ?>
+                <?php foreach ($trivia as $triviaItem): ?>
                     <article class="curiosidad">
-                        <h3><?= $curiosidad['icono'] ?> <?= $curiosidad['titulo'] ?></h3>
+                        <h3><?= e($triviaItem['icon']) ?> <?= e($triviaItem['title']) ?></h3>
                         <p>
-                            <?= $curiosidad['texto'] ?>
+                            <?= e($triviaItem['text']) ?>
                         </p>
                     </article>
                 <?php endforeach; ?>

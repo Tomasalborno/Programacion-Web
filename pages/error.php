@@ -1,11 +1,11 @@
 <?php
-$rutaBase        = '../';
-$tituloPagina    = 'Error';
-$cssPagina       = 'error';
-$subtituloHeader = 'Error';
+$basePath       = '../';
+$pageTitle      = 'Error';
+$pageCss        = 'error';
+$headerSubtitle = 'Error';
 
 // Sugerencias de ayuda que se muestran en tarjetas.
-$sugerencias = [
+$suggestions = [
     'Volver al inicio del sitio.',
     'Revisar la dirección ingresada.',
     'Utilizar el menú de navegación.',
@@ -44,9 +44,9 @@ require_once __DIR__ . '/../components/header.php';
 
                 <div class="opciones">
 
-                    <?php foreach ($sugerencias as $sugerencia): ?>
+                    <?php foreach ($suggestions as $suggestion): ?>
                         <article class="card-ayuda">
-                            <p><?= $sugerencia ?></p>
+                            <p><?= e($suggestion) ?></p>
                         </article>
                     <?php endforeach; ?>
 

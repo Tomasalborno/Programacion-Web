@@ -1,10 +1,10 @@
 <?php
-$rutaBase     = '../';
-$tituloPagina = 'Temporadas';
-$cssPagina    = 'temporadas';
-$tituloHeader = 'Temporadas de Stranger Things';
+$basePath    = '../';
+$pageTitle   = 'Temporadas';
+$pageCss     = 'temporadas';
+$headerTitle = 'Temporadas de Stranger Things';
 
-$temporadas = require __DIR__ . '/../data/temporadas.php';
+$seasons = require __DIR__ . '/../data/seasons.php';
 
 require_once __DIR__ . '/../components/head.php';
 require_once __DIR__ . '/../components/header.php';
@@ -24,24 +24,24 @@ require_once __DIR__ . '/../components/header.php';
 
             <section class="contenedor">
 
-                <?php foreach ($temporadas as $temporada): ?>
+                <?php foreach ($seasons as $season): ?>
 
-                    <article class="temporada<?= $temporada['ultima'] ? ' temporada--final' : '' ?>">
+                    <article class="temporada<?= $season['is_last'] ? ' temporada--final' : '' ?>">
 
-                        <img src="../<?= $temporada['imagen'] ?>"
-                            alt="Temporada <?= $temporada['numero'] ?>">
+                        <img src="../<?= e($season['image']) ?>"
+                            alt="Temporada <?= e($season['number']) ?>">
 
-                        <h2>Temporada <?= $temporada['numero'] ?></h2>
+                        <h2>Temporada <?= e($season['number']) ?></h2>
 
-                        <?php if ($temporada['ultima']): ?>
+                        <?php if ($season['is_last']): ?>
                             <span class="etiqueta etiqueta--final">Temporada final</span>
                         <?php endif; ?>
 
-                        <p>Estrenada en <?= $temporada['anio'] ?></p>
-                        <p><?= $temporada['episodios'] ?> episodios</p>
+                        <p>Estrenada en <?= e($season['year']) ?></p>
+                        <p><?= e($season['episodes']) ?> episodios</p>
 
                         <p>
-                            <?= $temporada['descripcion'] ?>
+                            <?= e($season['description']) ?>
                         </p>
 
                     </article>

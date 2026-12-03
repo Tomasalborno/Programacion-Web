@@ -1,9 +1,9 @@
 <?php
-$rutaBase     = '';
-$tituloPagina = 'Inicio';
-$cssPagina    = 'home';
+$basePath  = '';
+$pageTitle = 'Inicio';
+$pageCss   = 'home';
 
-$datosSerie = require __DIR__ . '/data/datos_serie.php';
+$seriesInfo = require __DIR__ . '/data/series_info.php';
 
 require_once __DIR__ . '/components/head.php';
 require_once __DIR__ . '/components/header.php';
@@ -33,10 +33,10 @@ require_once __DIR__ . '/components/header.php';
 
                 <div class="contenedor-datos">
 
-                    <?php foreach ($datosSerie as $dato): ?>
+                    <?php foreach ($seriesInfo as $info): ?>
                         <article class="card">
-                            <h3><?= $dato['titulo'] ?></h3>
-                            <p><?= $dato['texto'] ?></p>
+                            <h3><?= e($info['title']) ?></h3>
+                            <p><?= e($info['text']) ?></p>
                         </article>
                     <?php endforeach; ?>
 

@@ -1,9 +1,9 @@
 <?php
-$rutaBase     = '../';
-$tituloPagina = 'Eventos';
-$cssPagina    = 'eventos';
+$basePath  = '../';
+$pageTitle = 'Eventos';
+$pageCss   = 'eventos';
 
-$eventos = require __DIR__ . '/../data/eventos.php';
+$events = require __DIR__ . '/../data/events.php';
 
 require_once __DIR__ . '/../components/head.php';
 require_once __DIR__ . '/../components/header.php';
@@ -37,11 +37,11 @@ require_once __DIR__ . '/../components/header.php';
 
             <section class="eventos-grid">
 
-                <?php foreach ($eventos as $evento): ?>
+                <?php foreach ($events as $event): ?>
                     <article class="evento">
-                        <h3><?= $evento['icono'] ?> <?= $evento['titulo'] ?></h3>
+                        <h3><?= e($event['icon']) ?> <?= e($event['title']) ?></h3>
                         <p>
-                            <?= $evento['texto'] ?>
+                            <?= e($event['text']) ?>
                         </p>
                     </article>
                 <?php endforeach; ?>

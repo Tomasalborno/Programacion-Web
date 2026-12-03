@@ -1,7 +1,7 @@
 <?php
-$rutaBase     = '../';
-$tituloPagina = 'Serie';
-$cssPagina    = 'serie';
+$basePath  = '../';
+$pageTitle = 'Serie';
+$pageCss   = 'serie';
 
 require_once __DIR__ . '/../components/head.php';
 require_once __DIR__ . '/../components/header.php';
