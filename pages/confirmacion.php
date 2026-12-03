@@ -1,73 +1,73 @@
 <?php
-$rutaBase     = '../';
-$tituloPagina = 'Mensaje enviado';
-$cssPagina    = 'confirmacion';
+$basePath  = '../';
+$pageTitle = 'Mensaje enviado';
+$pageCss   = 'confirmacion';
 
-$motivos = require __DIR__ . '/../data/motivos.php';
+$reasons = require __DIR__ . '/../data/reasons.php';
 
 // Campos que debe traer el formulario y su nombre legible para los mensajes de error.
-$etiquetasCampos = [
-    'nombre'   => 'Nombre',
-    'apellido' => 'Apellido',
-    'email'    => 'Correo electrónico',
-    'motivo'   => 'Motivo de contacto',
-    'mensaje'  => 'Mensaje',
+$fieldLabels = [
+    'first_name' => 'Nombre',
+    'last_name'  => 'Apellido',
+    'email'      => 'Correo electrónico',
+    'reason'     => 'Motivo de contacto',
+    'message'    => 'Mensaje',
 ];
 
-$errores        = [];  // Mensajes de error, indexados por campo.
-$datos          = [];  // Valores ya saneados, listos para mostrar en pantalla.
-$valoresLimpios = [];  // Valores con trim() aplicado, usados para validar.
+$errors      = [];  // Mensajes de error, indexados por campo.
+$data        = [];  // Valores ya saneados, listos para mostrar en pantalla.
+$cleanValues = [];  // Valores con trim() aplicado, usados para validar.
 
 // 1) Solo se procesa si la petición llegó por POST.
-$accesoDirecto = ($_SERVER['REQUEST_METHOD'] !== 'POST');
+$directAccess = ($_SERVER['REQUEST_METHOD'] !== 'POST');
 
-if (!$accesoDirecto) {
+if (!$directAccess) {
 
     // 2) Capturar cada campo (sin generar "undefined index") y comprobar que no esté vacío.
-    foreach ($etiquetasCampos as $campo => $etiqueta) {
+    foreach ($fieldLabels as $field => $label) {
 
-        $valor = (isset($_POST[$campo]) && is_string($_POST[$campo]))
-            ? trim($_POST[$campo])
+        $value = (isset($_POST[$field]) && is_string($_POST[$field]))
+            ? trim($_POST[$field])
             : '';
 
-        $valoresLimpios[$campo] = $valor;
+        $cleanValues[$field] = $value;
 
-        if (empty($valor)) {
-            $errores[$campo] = 'El campo «' . $etiqueta . '» es obligatorio.';
+        if (empty($value)) {
+            $errors[$field] = 'El campo «' . $label . '» es obligatorio.';
         }
     }
 
     // 3) Validaciones de contenido (solo sobre los campos que sí llegaron completos).
-    if (!isset($errores['nombre']) && strlen($valoresLimpios['nombre']) < 2) {
-        $errores['nombre'] = 'El nombre debe tener al menos 2 caracteres.';
+    if (!isset($errors['first_name']) && strlen($cleanValues['first_name']) < 2) {
+        $errors['first_name'] = 'El nombre debe tener al menos 2 caracteres.';
     }
 
-    if (!isset($errores['apellido']) && strlen($valoresLimpios['apellido']) < 2) {
-        $errores['apellido'] = 'El apellido debe tener al menos 2 caracteres.';
+    if (!isset($errors['last_name']) && strlen($cleanValues['last_name']) < 2) {
+        $errors['last_name'] = 'El apellido debe tener al menos 2 caracteres.';
     }
 
-    if (!isset($errores['email']) && !filter_var($valoresLimpios['email'], FILTER_VALIDATE_EMAIL)) {
-        $errores['email'] = 'El correo electrónico no tiene un formato válido.';
+    if (!isset($errors['email']) && !filter_var($cleanValues['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = 'El correo electrónico no tiene un formato válido.';
     }
 
-    if (!isset($errores['motivo']) && !array_key_exists($valoresLimpios['motivo'], $motivos)) {
-        $errores['motivo'] = 'El motivo de contacto seleccionado no es válido.';
+    if (!isset($errors['reason']) && !array_key_exists($cleanValues['reason'], $reasons)) {
+        $errors['reason'] = 'El motivo de contacto seleccionado no es válido.';
     }
 
-    if (!isset($errores['mensaje']) && strlen($valoresLimpios['mensaje']) < 10) {
-        $errores['mensaje'] = 'El mensaje debe tener al menos 10 caracteres.';
+    if (!isset($errors['message']) && strlen($cleanValues['message']) < 10) {
+        $errors['message'] = 'El mensaje debe tener al menos 10 caracteres.';
     }
 
     // 4) Si todo es correcto, sanear con htmlspecialchars antes de mostrar los datos.
-    if (empty($errores)) {
-        foreach ($valoresLimpios as $campo => $valor) {
-            $datos[$campo] = htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+    if (empty($errors)) {
+        foreach ($cleanValues as $field => $value) {
+            $data[$field] = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
         }
-        $motivoElegido = $motivos[$valoresLimpios['motivo']];
+        $chosenReason = $reasons[$cleanValues['reason']];
     }
 }
 
-$exito = (!$accesoDirecto && empty($errores));
+$success = (!$directAccess && empty($errors));
 
 require_once __DIR__ . '/../components/head.php';
 require_once __DIR__ . '/../components/header.php';
@@ -77,13 +77,13 @@ require_once __DIR__ . '/../components/header.php';
 
             <section class="confirmacion">
 
-                <?php if ($exito): ?>
+                <?php if ($success): ?>
 
-                    <h2>¡Gracias, <?= $datos['nombre'] ?> <?= $datos['apellido'] ?>!</h2>
+                    <h2>¡Gracias, <?= $data['first_name'] ?> <?= $data['last_name'] ?>!</h2>
 
                     <p>
                         Registramos tu consulta correctamente. Quedó asociada a tu dirección de correo
-                        <strong><?= $datos['email'] ?></strong>.
+                        <strong><?= $data['email'] ?></strong>.
                     </p>
 
                     <figure>
@@ -103,29 +103,29 @@ require_once __DIR__ . '/../components/header.php';
 
                         <dl>
                             <dt>Nombre completo</dt>
-                            <dd><?= $datos['nombre'] ?> <?= $datos['apellido'] ?></dd>
+                            <dd><?= $data['first_name'] ?> <?= $data['last_name'] ?></dd>
 
                             <dt>Correo electrónico</dt>
-                            <dd><?= $datos['email'] ?></dd>
+                            <dd><?= $data['email'] ?></dd>
 
                             <dt>Motivo de contacto</dt>
-                            <dd><?= $motivoElegido['etiqueta'] ?></dd>
+                            <dd><?= e($chosenReason['label']) ?></dd>
 
                             <dt>Mensaje</dt>
-                            <dd><?= nl2br($datos['mensaje']) ?></dd>
+                            <dd><?= nl2br($data['message']) ?></dd>
                         </dl>
 
                     </div>
 
                     <p class="respuesta-motivo">
-                        <?= $motivoElegido['respuesta'] ?>
+                        <?= e($chosenReason['reply']) ?>
                     </p>
 
                     <a href="../index.php" class="boton">
                         Volver al Inicio
                     </a>
 
-                <?php elseif ($accesoDirecto): ?>
+                <?php elseif ($directAccess): ?>
 
                     <h2>No hay ninguna consulta para mostrar</h2>
 
@@ -147,8 +147,8 @@ require_once __DIR__ . '/../components/header.php';
                     </p>
 
                     <ul class="lista-errores">
-                        <?php foreach ($errores as $mensajeError): ?>
-                            <li><?= $mensajeError ?></li>
+                        <?php foreach ($errors as $errorMessage): ?>
+                            <li><?= e($errorMessage) ?></li>
                         <?php endforeach; ?>
                     </ul>
 

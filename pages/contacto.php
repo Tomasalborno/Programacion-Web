@@ -1,10 +1,10 @@
 <?php
-$rutaBase     = '../';
-$tituloPagina = 'Contacto';
-$cssPagina    = 'contacto';
+$basePath  = '../';
+$pageTitle = 'Contacto';
+$pageCss   = 'contacto';
 
 // Los motivos se cargan desde un único lugar (también los usa confirmacion.php).
-$motivos = require __DIR__ . '/../data/motivos.php';
+$reasons = require __DIR__ . '/../data/reasons.php';
 
 require_once __DIR__ . '/../components/head.php';
 require_once __DIR__ . '/../components/header.php';
@@ -52,21 +52,21 @@ require_once __DIR__ . '/../components/header.php';
 
                     <form action="confirmacion.php" method="post">
 
-                        <label for="nombre">Nombre:</label>
+                        <label for="first_name">Nombre:</label>
                         <input
                             type="text"
-                            id="nombre"
-                            name="nombre"
+                            id="first_name"
+                            name="first_name"
                             placeholder="Ingrese su nombre"
                             minlength="2"
                             maxlength="50"
                             required>
 
-                        <label for="apellido">Apellido:</label>
+                        <label for="last_name">Apellido:</label>
                         <input
                             type="text"
-                            id="apellido"
-                            name="apellido"
+                            id="last_name"
+                            name="last_name"
                             placeholder="Ingrese su apellido"
                             minlength="2"
                             maxlength="50"
@@ -80,18 +80,18 @@ require_once __DIR__ . '/../components/header.php';
                             placeholder="ejemplo@correo.com"
                             required>
 
-                        <label for="motivo">Motivo de contacto:</label>
-                        <select id="motivo" name="motivo" required>
+                        <label for="reason">Motivo de contacto:</label>
+                        <select id="reason" name="reason" required>
                             <option value="" selected disabled>Seleccione un motivo</option>
-                            <?php foreach ($motivos as $clave => $motivo): ?>
-                                <option value="<?= $clave ?>"><?= $motivo['etiqueta'] ?></option>
+                            <?php foreach ($reasons as $password => $reason): ?>
+                                <option value="<?= e($password) ?>"><?= e($reason['label']) ?></option>
                             <?php endforeach; ?>
                         </select>
 
-                        <label for="mensaje">Mensaje:</label>
+                        <label for="message">Mensaje:</label>
                         <textarea
-                            id="mensaje"
-                            name="mensaje"
+                            id="message"
+                            name="message"
                             rows="5"
                             minlength="10"
                             maxlength="1000"
