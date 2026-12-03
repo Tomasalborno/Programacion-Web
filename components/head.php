@@ -4,13 +4,18 @@
  * El cierre (</body> y </html>) está en components/footer.php.
  *
  * Variables que define cada página ANTES de incluir este archivo:
- *   $rutaBase     Prefijo hasta la raíz del sitio ('' en index.php, '../' en pages/).
- *   $tituloPagina Texto que acompaña a "Stranger Things" en el <title>.
- *   $cssPagina    Nombre (sin extensión) del CSS propio de la página.
+ *   $basePath     Prefijo hasta la raíz del sitio ('' en index.php, '../' en pages/).
+ *   $pageTitle Texto que acompaña a "Stranger Things" en el <title>.
+ *   $pageCss    Nombre (sin extensión) del CSS propio de la página.
+ *
+ * También inicia la sesión (includes/session.php), por eso este archivo debe
+ * incluirse antes de imprimir cualquier salida.
  */
-$rutaBase     = $rutaBase     ?? '';
-$tituloPagina = $tituloPagina ?? 'Inicio';
-$cssPagina    = $cssPagina    ?? 'home';
+require_once __DIR__ . '/../includes/session.php';
+
+$basePath  = $basePath     ?? '';
+$pageTitle = $pageTitle ?? 'Inicio';
+$pageCss   = $pageCss    ?? 'home';
 ?>
 <!DOCTYPE html>
 
@@ -19,12 +24,12 @@ $cssPagina    = $cssPagina    ?? 'home';
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Stranger Things - <?= htmlspecialchars($tituloPagina) ?></title>
+        <title>Stranger Things - <?= e($pageTitle) ?></title>
 
-        <link rel="icon" href="<?= $rutaBase ?>favicon/ico.ico">
+        <link rel="icon" href="<?= e($basePath) ?>favicon/ico.ico">
 
-        <link rel="stylesheet" href="<?= $rutaBase ?>css/general.css">
-        <link rel="stylesheet" href="<?= $rutaBase ?>css/<?= $cssPagina ?>.css">
+        <link rel="stylesheet" href="<?= e($basePath) ?>css/general.css">
+        <link rel="stylesheet" href="<?= e($basePath) ?>css/<?= e($pageCss) ?>.css">
     </head>
 
     <body>
