@@ -1,0 +1,13 @@
+Segundo Parcial - Programación Web II
+Alumno: Albornoz (completar nombre y comisión)
+
+1) Repositorio de GitHub (con historial de commits):
+   https://github.com/Tomasalborno/Programacion-Web
+
+2) Sitio desplegado en InfinityFree (con base de datos MySQL migrada):
+   COMPLETAR: http://tu-sitio.infinityfreeapp.com
+
+Acceso al panel de administración (datos de prueba):
+   URL:        /admin/login.php
+   Usuario:    admin
+   Contraseña: Admin123!
