@@ -1,0 +1,167 @@
+.panel{
+    max-width:1100px;
+    margin:0 auto;
+    padding:20px;
+}
+
+.panel--angosto{
+    max-width:560px;
+}
+
+.panel h2{
+    color:#e50914;
+    margin-bottom:20px;
+}
+
+.ayuda-texto{
+    color:#bbb;
+    margin-bottom:15px;
+}
+
+/* Formularios */
+.panel form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.panel input,
+.panel select,
+.panel textarea{
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    font-family:inherit;
+}
+
+.panel textarea{
+    resize:vertical;
+}
+
+.panel button,
+.boton{
+    display:inline-block;
+    padding:12px 18px;
+    background-color:#e50914;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    text-decoration:none;
+    text-align:center;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+.panel button:hover,
+.boton:hover{
+    transform:scale(1.05);
+}
+
+.boton--secundario{
+    background-color:#444;
+}
+
+.boton--chico,
+.boton--peligro{
+    padding:6px 12px;
+    font-size:0.9rem;
+}
+
+.panel .boton--peligro{
+    background-color:#7a0b12;
+}
+
+.casilla{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.casilla input{
+    padding:0;
+}
+
+.acciones-form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+/* Errores de validación */
+.lista-errores{
+    list-style:none;
+    padding:12px 16px;
+    margin-bottom:15px;
+    background-color:#2b1013;
+    border-left:5px solid #e50914;
+    border-radius:6px;
+}
+
+.lista-errores li{
+    margin:4px 0;
+}
+
+/* Barra superior del listado */
+.barra-acciones{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.panel .buscador{
+    flex-direction:row;
+    gap:10px;
+}
+
+.buscador input{
+    min-width:240px;
+}
+
+/* Tabla */
+.tabla-contenedor{
+    overflow-x:auto;
+}
+
+.tabla-admin{
+    width:100%;
+    border-collapse:collapse;
+    background-color:#1b1b1b;
+}
+
+.tabla-admin th,
+.tabla-admin td{
+    padding:10px 12px;
+    text-align:left;
+    border-bottom:1px solid #333;
+    vertical-align:middle;
+}
+
+.tabla-admin th{
+    background-color:#000;
+    color:#e50914;
+}
+
+.tabla-admin .acciones{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.sin-resultados{
+    text-align:center;
+    color:#bbb;
+    padding:30px 0;
+}
+
+@media (max-width:768px){
+
+    .buscador input{
+        min-width:0;
+        flex:1;
+    }
+
+}
